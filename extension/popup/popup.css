@@ -1,0 +1,105 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 280px;
+  background: #0d0d0d;
+  color: #e8e8e8;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.popup-container {
+  padding: 20px;
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #1f1f1f;
+}
+
+.popup-logo {
+  font-size: 16px;
+  color: #3b82f6;
+}
+
+.popup-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e8e8e8;
+}
+
+.popup-state {
+  animation: popup-fade 0.15s ease;
+}
+
+@keyframes popup-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.popup-text {
+  color: #e0e0e0;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.popup-subtext {
+  color: #5a5a5a;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.popup-label {
+  color: #5a5a5a;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 4px;
+}
+
+.popup-email {
+  color: #e0e0e0;
+  font-size: 13px;
+  word-break: break-all;
+  margin-bottom: 16px;
+}
+
+.popup-btn {
+  display: block;
+  width: 100%;
+  padding: 8px 14px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s, color 0.2s;
+}
+
+.popup-btn-primary {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+.popup-btn-primary:hover {
+  background: #2563eb;
+}
+
+.popup-btn-ghost {
+  background: transparent;
+  color: #a0a0a0;
+  border: 1px solid #2a2a2a;
+}
+
+.popup-btn-ghost:hover {
+  background: #1c1c1c;
+  color: #e0e0e0;
+}

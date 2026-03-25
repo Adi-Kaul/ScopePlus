@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+  <title>ScopePlus</title>
+</head>
+<body>
+  <div class="popup-container">
+    <div class="popup-header">
+      <span class="popup-logo">✦</span>
+      <span class="popup-title">ScopePlus</span>
+    </div>
+
+    <div id="logged-out" class="popup-state" style="display: none;">
+      <p class="popup-text">You're not logged in.</p>
+      <p class="popup-subtext">Visit the website to sign up or log in, then return here.</p>
+      <button id="open-website" class="popup-btn popup-btn-primary">Open ScopePlus</button>
+    </div>
+
+    <div id="logged-in" class="popup-state" style="display: none;">
+      <p class="popup-label">Logged in as</p>
+      <p class="popup-email" id="user-email"></p>
+      <button id="logout-btn" class="popup-btn popup-btn-ghost">Log out</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

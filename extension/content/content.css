@@ -1,0 +1,379 @@
+/* ── ScopePlus — Injected Styles ── */
+
+/* Block: title on top, button underneath */
+.gr-title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* Generate Review button — matches Gradescope Next Question style */
+.gr-generate-btn {
+  flex-shrink: 0;
+  display: inline-block;
+  background: #30565b;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+  box-shadow: none;
+  z-index: 99998;
+}
+
+.gr-generate-btn:hover {
+  background: #27464b;
+}
+
+.gr-generate-btn.gr-disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.gr-generate-btn.gr-ready {
+  background: #2a4a50;
+  color: #ffffff;
+}
+
+/* Spinner */
+.gr-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #555;
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: gr-spin 0.6s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+@keyframes gr-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Tooltip */
+.gr-tooltip {
+  position: fixed;
+  z-index: 100000;
+  background: #1a1a1a;
+  color: #e0e0e0;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  animation: gr-fade-in 0.2s ease;
+  max-width: 300px;
+}
+
+@keyframes gr-fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Per-question feedback button */
+.gr-feedback-btn {
+  display: inline-block;
+  margin: 6px 0 6px 8px;
+  background: #1a1a1a;
+  color: #e0e0e0;
+  border: 1px solid #333;
+  border-radius: 14px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.gr-feedback-btn:hover {
+  background: #2a2a2a;
+}
+
+/* Feedback slide-in panel */
+.gr-feedback-panel {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 380px;
+  height: 100vh;
+  z-index: 99999;
+  background: #0f0f0f;
+  border-left: 1px solid #2a2a2a;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.5);
+  transition: right 0.3s ease;
+  overflow-y: auto;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.gr-feedback-panel.gr-panel-open {
+  right: 0;
+}
+
+.gr-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.gr-panel-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gr-panel-qnum {
+  color: #e0e0e0;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.gr-panel-close {
+  background: none;
+  border: none;
+  color: #5a5a5a;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.gr-panel-close:hover {
+  color: #e0e0e0;
+  background: #1c1c1c;
+}
+
+.gr-panel-body {
+  padding: 20px;
+}
+
+.gr-panel-score {
+  color: #a0a0a0;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.gr-status-badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  border: 1px solid;
+  margin-bottom: 20px;
+}
+
+.gr-panel-section {
+  margin-bottom: 20px;
+}
+
+.gr-panel-section-title {
+  color: #a0a0a0;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.gr-panel-section-content {
+  color: #e0e0e0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.gr-panel-section-content p {
+  margin: 0 0 10px 0;
+}
+
+.gr-code {
+  background: #1c1c1c;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: #a78bfa;
+}
+
+/* Concept badge */
+.gr-concept-badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+/* Overview button */
+.gr-overview-btn {
+  position: fixed;
+  bottom: 80px;
+  right: 16px;
+  z-index: 99998;
+  background: #1a1a1a;
+  color: #ffffff;
+  border: 1px solid #333;
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: background 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.gr-overview-btn:hover {
+  background: #2a2a2a;
+}
+
+/* Overview modal overlay */
+.gr-overview-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 100000;
+  background: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gr-overview-overlay.gr-overlay-open {
+  background: rgba(0, 0, 0, 0.7);
+  opacity: 1;
+  pointer-events: all;
+}
+
+.gr-overview-modal {
+  background: #0d0d0d;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+  width: 90vw;
+  max-width: 720px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 16px 64px rgba(0, 0, 0, 0.6);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.gr-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.gr-modal-title {
+  color: #e8e8e8;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.gr-modal-close {
+  background: none;
+  border: none;
+  color: #5a5a5a;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.gr-modal-close:hover {
+  color: #e0e0e0;
+  background: #1c1c1c;
+}
+
+.gr-modal-body {
+  padding: 24px;
+}
+
+.gr-modal-section {
+  margin-bottom: 24px;
+}
+
+.gr-modal-section-title {
+  color: #a0a0a0;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.gr-concepts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gr-concept-group {
+  margin-bottom: 16px;
+}
+
+.gr-concept-group-header {
+  margin-bottom: 10px;
+}
+
+.gr-q-card {
+  background: #141414;
+  border: 1px solid #1f1f1f;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 8px;
+  transition: border-color 0.2s;
+}
+
+.gr-q-card:hover {
+  border-color: #2a2a2a;
+}
+
+.gr-q-card-title {
+  color: #e0e0e0;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.gr-q-card-score {
+  color: #a0a0a0;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.gr-q-card-summary {
+  color: #5a5a5a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.gr-website-link {
+  display: inline-block;
+  color: #3b82f6;
+  font-size: 13px;
+  text-decoration: none;
+  padding: 8px 0;
+  transition: color 0.2s;
+}
+
+.gr-website-link:hover {
+  color: #2563eb;
+}
